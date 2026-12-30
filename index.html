@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자영업 비서 다운로드</title>
-<meta name="description" content="자영업 비서 윈도우용 최신 버전 다운로드">
+<title>자비스 다운로드</title>
+<meta name="description" content="자비스 윈도우용 다운로드">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #f4f6f5; color: #17211c; font: 17px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
@@ -14,7 +14,7 @@
   .button { display: block; padding: 18px 24px; border-radius: 10px; background: #0b6b45; color: #fff; font-size: 19px; font-weight: 700; text-align: center; text-decoration: none; }
   .button:hover { background: #085436; }
   .button:focus-visible { outline: 3px solid #17211c; outline-offset: 3px; }
-  #version { margin: 10px 0 40px; color: #526059; font-size: 15px; text-align: center; }
+  .platform { margin: 10px 0 40px; color: #526059; font-size: 15px; text-align: center; }
   h2 { margin: 0 0 8px; font-size: 20px; }
   ol { margin: 0 0 24px; padding-left: 24px; }
   li { margin-bottom: 6px; }
@@ -23,45 +23,26 @@
 </head>
 <body>
 <main>
-  <h1>자영업 비서</h1>
-  <p id="status" role="status">최신 버전을 확인하고 있습니다.</p>
-  <a class="button" id="download" href="https://github.com/Tino0706/review-reply-releases/releases">윈도우용 다운로드</a>
-  <p id="version">윈도우 PC 전용</p>
+  <h1>자비스</h1>
+  <p id="status" role="status">아래 버튼을 누르면 다운로드가 시작됩니다.</p>
+  <!-- 관리자가 '관리' 탭에서 배포한 버전으로 연결되는 회원 서버 주소 -->
+  <a class="button" id="download" href="https://review-reply-server.icdi0706.workers.dev/download">윈도우용 다운로드</a>
+  <p class="platform">윈도우 PC 전용</p>
   <h2>설치 방법</h2>
   <ol>
     <li>다운로드된 설치 파일(.exe)을 실행하세요.</li>
     <li>화면 안내에 따라 설치를 마치세요.</li>
   </ol>
-  <p class="note">설치 파일 이름에 보이는 ReviewReply는 자영업 비서의 이전 이름입니다.</p>
+  <p class="note">설치 파일이나 프로그램에 ReviewReply 또는 자영업 비서라고 보일 수 있습니다. 자비스의 이전 이름입니다.</p>
 </main>
 <script>
-(async function () {
+(function () {
   var status = document.getElementById('status');
-  var button = document.getElementById('download');
-  var isWindows = /Windows NT/.test(navigator.userAgent);
-  try {
-    var res = await fetch('https://api.github.com/repos/Tino0706/review-reply-releases/releases?per_page=10');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    var releases = (await res.json())
-      .filter(function (r) { return !r.draft; })
-      .sort(function (a, b) { return new Date(b.published_at) - new Date(a.published_at); });
-    var file = null, release = null;
-    for (var i = 0; i < releases.length && !file; i++) {
-      file = releases[i].assets.find(function (a) { return /setup.*\.exe$/i.test(a.name); });
-      release = releases[i];
-    }
-    if (!file) throw new Error('no installer');
-    button.href = file.browser_download_url;
-    document.getElementById('version').textContent =
-      '버전 ' + (release.name || release.tag_name) + ' · ' + Math.round(file.size / 1e6) + 'MB · 윈도우 PC 전용';
-    if (isWindows) {
-      status.textContent = '다운로드가 곧 시작됩니다. 시작되지 않으면 아래 버튼을 누르세요.';
-      setTimeout(function () { window.location.href = file.browser_download_url; }, 800);
-    } else {
-      status.textContent = '윈도우 PC에서 이 주소로 접속하면 다운로드가 시작됩니다.';
-    }
-  } catch (e) {
-    status.textContent = '아래 버튼을 누른 뒤, 맨 위 버전에서 .exe 파일을 받으세요.';
+  if (/Windows NT/.test(navigator.userAgent)) {
+    status.textContent = '다운로드가 곧 시작됩니다. 시작되지 않으면 아래 버튼을 누르세요.';
+    setTimeout(function () { window.location.href = document.getElementById('download').href; }, 800);
+  } else {
+    status.textContent = '윈도우 PC에서 이 주소로 접속하면 다운로드가 시작됩니다.';
   }
 })();
 </script>
